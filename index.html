@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolás Ríos · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, ordenado, profesional; como una app de negocio bien hecha.
+   IDEA: el CV se comporta como una app de una suite de negocio: barra lateral, registros en tarjetas, "+ Agregar registro".
+   PICTURE: el panel de inicio con el perfil y cuatro mosaicos de colores que resumen el CV.
+   COLOUR and TYPE: blanco y gris muy claro; cuatro acentos (rojo, verde, azul, amarillo); Lato.
+   LAYOUT: barra superior + lateral fija; en el celular la lateral pasa a pestañas deslizables arriba. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f5f8,#11151c);--panel:light-dark(#ffffff,#1a2029);--ink:light-dark(#1d2430,#e8ecf2);
+  --mut:light-dark(#5d6878,#9aa5b5);--line:light-dark(#e2e6ec,#2a323e);--side:light-dark(#ffffff,#161b23);
+  --rojo:#e42527;--verde:#089949;--azul:#226db4;--amar:#f9b21d;
+  --azulsuave:light-dark(#e8f1fa,#1b2c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:124px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+a{color:var(--azul)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:60px;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:34px;height:34px;flex:none}
+.logo i{border-radius:3px}.logo i:nth-child(1){background:var(--rojo)}.logo i:nth-child(2){background:var(--verde)}.logo i:nth-child(3){background:var(--azul)}.logo i:nth-child(4){background:var(--amar)}
+.marca{font-weight:900;font-size:18px;white-space:nowrap}.marca span{font-weight:400;color:var(--mut)}
+.buscar{margin-left:auto;flex:0 1 300px;position:relative}
+.buscar input{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:0 12px 0 36px}
+.buscar svg{position:absolute;left:11px;top:11px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--azul);background:var(--azul);color:#fff;font:700 15px Lato,sans-serif;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--azul)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav a:focus-visible{outline:3px solid var(--amar);outline-offset:2px}
+.app{min-height:calc(100vh - 60px)}
+.nav{position:sticky;top:60px;z-index:4;display:flex;gap:2px;overflow-x:auto;background:var(--side);border-bottom:1px solid var(--line);padding:0 max(3vw,8px);scrollbar-width:none}
+.nav .ic{width:12px;height:12px;border-radius:3px}
+.nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
+.nav a:hover{background:var(--bg)}.nav a.on{color:var(--azul);border-bottom-color:var(--azul)}
+.ic{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;flex:none}
+.main{padding:24px max(3vw,16px) 60px;max-width:1180px;width:100%;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:22px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:0;display:flex;align-items:center;gap:10px}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cuenta{color:var(--mut);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--azul);color:#fff;display:grid;place-items:center;font:900 32px Lato,sans-serif;margin-bottom:14px}
+.titular{font-size:18px;color:var(--mut);margin:0 0 12px}
+.resumen{margin:0 0 16px;max-width:62ch}
+.acciones{display:flex;gap:10px;flex-wrap:wrap}
+.mosaicos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mos{border-radius:12px;padding:16px;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.mos b{font-size:40px;line-height:1}.mos span{font-size:14px;font-weight:700}
+.mos.r{background:var(--rojo)}.mos.v{background:var(--verde)}.mos.a{background:var(--azul)}.mos.y{background:var(--amar);color:#2b2100}
+.reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:17px;line-height:1.3}
+.org{color:var(--mut);font-size:14px;font-weight:700}
+.per{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--azulsuave);color:var(--azul);white-space:nowrap}
+.card p{margin:4px 0 0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}
+.linea{position:relative;padding-left:26px}
+.linea:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.linea .card{position:relative;margin-bottom:14px}
+.linea .card:before{content:"";position:absolute;left:-24px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--verde);border:3px solid var(--panel)}
+.grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.grupos h3{font-size:15px;margin:0 0 8px;color:var(--mut)}
+.chip{display:inline-block;margin:0 6px 6px 0;padding:6px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700}
+.contacto{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.dato{border:1px solid var(--line);border-radius:10px;padding:14px}.dato small{display:block;color:var(--mut);font-size:13px}
+.dato a,.dato span{font-weight:700;overflow-wrap:anywhere}
+.vacio{color:var(--mut);font-style:italic}
+.borrar{align-self:flex-start;margin-top:6px;border:1px solid var(--rojo);color:var(--rojo);background:none;border-radius:6px;min-height:36px;padding:0 10px;font:700 13px Lato,sans-serif;cursor:pointer}
+#editor{display:none;border:2px dashed var(--azul)}
+body.edit #editor{display:block}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:16px Lato,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{resize:vertical}
+.aviso{font-size:14px;color:var(--mut);margin:10px 0 0}
+#salida{width:100%;min-height:120px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;display:none}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cert{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.cert button.ver{all:unset;cursor:zoom-in;display:block;background:var(--bg);aspect-ratio:4/3;overflow:hidden}
+.cert button.ver:focus-visible{outline:3px solid var(--amar);outline-offset:-3px}
+.cert img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cert .cuerpo{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.cert h3{margin:0;font-size:17px;line-height:1.3}
+.sinimg{display:grid;place-items:center;height:100%;color:var(--mut);font-size:14px}
+#visor{position:fixed;inset:0;z-index:20;background:rgba(10,14,20,.88);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
+#visor.abierto{display:flex}
+#visor img{max-width:100%;max-height:calc(100vh - 110px);border-radius:8px;background:#fff}
+#visor .btn{background:#fff;color:#1d2430;border-color:#fff}
+.pie{color:var(--mut);font-size:13px;text-align:center;padding:10px}
+.oculto{display:none!important}
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .marca span,.buscar{display:none}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .mos{min-height:96px}.mos b{font-size:32px}
+  .panel{padding:16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="marca">Nicolás Ríos <span>· Portfolio</span></div>
+  <label class="buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Buscar en el portfolio" aria-label="Buscar"></label>
+</header>
+
+<div class="app">
+  <nav class="nav" id="nav">
+  </nav>
+
+  <main class="main">
+    <section class="panel" id="inicio">
+      <div class="hero">
+        <div>
+          <div class="avatar" id="iniciales">NR</div>
+          <h1 id="nombre">Nicolás Ríos</h1>
+          <p class="titular" id="titular"></p>
+          <p class="resumen" id="resumen"></p>
+          <div class="acciones">
+            <a class="btn" href="#proyectos">Ver proyectos</a>
+            <a class="btn sec" href="#contacto">Contacto</a>
+          </div>
+        </div>
+        <div class="mosaicos" id="mosaicos"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="editor" aria-label="Agregar registro">
+      <div class="cab"><h2>+ Agregar registro</h2><span class="cuenta">Modo edición</span></div>
+      <form class="form" id="form">
+        <label>Sección
+          <select id="f-tipo">
+            <option value="experiencia">Experiencia</option>
+            <option value="proyectos">Proyecto</option>
+            <option value="formacion">Formación</option>
+            <option value="certificaciones">Certificación</option>
+          </select></label>
+        <label>Período <input id="f-periodo" placeholder="Ej: Mar 2025 – Actualidad"></label>
+        <label>Título / puesto <input id="f-titulo" required placeholder="Ej: Desarrollador Zoho"></label>
+        <label>Organización <input id="f-org" placeholder="Ej: Nombre de la empresa"></label>
+        <label class="full">Descripción <textarea id="f-desc" rows="3" placeholder="Qué hiciste, qué lograste"></textarea></label>
+        <label class="full">Imagen del certificado (JPG o PNG, opcional) <input id="f-img" type="file" accept="image/*"></label>
+        <label class="full">Etiquetas (separadas por coma) <input id="f-tags" placeholder="Ej: Zoho Creator, JavaScript"></label>
+        <div class="acciones full">
+          <button class="btn" type="submit">Guardar registro</button>
+          <button class="btn sec" type="button" id="copiar">Copiar datos para publicar</button>
+          <button class="btn sec" type="button" id="reset">Volver a los datos originales</button>
+        </div>
+      </form>
+      <p class="aviso">Lo que agregues acá queda guardado solo en este navegador. Para que lo vea todo el mundo, tocá "Copiar datos para publicar" y pegá el texto en lugar del bloque <b>DATOS</b> del archivo index.html.</p>
+      <textarea id="salida" readonly aria-label="Datos para copiar"></textarea>
+    </section>
+
+    <section class="panel" id="experiencia">
+      <div class="cab"><h2><span class="ic" style="background:var(--verde)"></span>Experiencia</h2><span class="cuenta" id="c-experiencia"></span></div>
+      <div class="linea" id="l-experiencia"></div>
+    </section>
+
+    <section class="panel" id="proyectos">
+      <div class="cab"><h2><span class="ic" style="background:var(--rojo)"></span>Proyectos</h2><span class="cuenta" id="c-proyectos"></span></div>
+      <div class="reg" id="l-proyectos"></div>
+    </section>
+
+    <section class="panel" id="formacion">
+      <div class="cab"><h2><span class="ic" style="background:var(--azul)"></span>Formación</h2><span class="cuenta" id="c-formacion"></span></div>
+      <div class="reg" id="l-formacion"></div>
+    </section>
+
+    <section class="panel" id="certificaciones">
+      <div class="cab"><h2><span class="ic" style="background:var(--amar)"></span>Certificaciones</h2><span class="cuenta" id="c-certificaciones"></span></div>
+      <div class="certs" id="l-certificaciones"></div>
+    </section>
+
+    <section class="panel" id="habilidades">
+      <div class="cab"><h2><span class="ic" style="background:var(--verde)"></span>Habilidades</h2></div>
+      <div class="grupos" id="l-habilidades"></div>
+    </section>
+
+    <section class="panel" id="contacto">
+      <div class="cab"><h2><span class="ic" style="background:var(--mut)"></span>Contacto</h2></div>
+      <div class="contacto" id="l-contacto"></div>
+    </section>
+    <p class="pie" id="pie"></p>
+  </main>
+</div>
+
+<div id="visor" role="dialog" aria-modal="true" aria-label="Certificado">
+  <img id="visor-img" alt="">
+  <button class="btn" type="button" id="visor-cerrar">Cerrar</button>
+</div>
+
+<script>
+{
+/* ======================================================
+   DATOS — editá este bloque para actualizar tu portfolio
+   ====================================================== */
+const DATOS = {
+  nombre: "Nicolás Ríos",
+  titular: "Implementación y desarrollo en Zoho y Salesforce",
+  ubicacion: "CABA, Argentina",
+  resumen: "Desde 2020 trabajo en 121 Customer Technology implementando y desarrollando soluciones en Zoho, y desde 2022 también en Salesforce. Estudio la carrera de Analista en Ciencia de Datos e IA en el IUDPT, soy Administrador certificado de Zoho CRM y por mi cuenta desarrollo apps web de gestión publicadas en GitHub. Me comprometo con cada trabajo, aprendo rápido las herramientas que hagan falta y busco resolver los problemas nuevos de forma independiente, en tiempo y forma.",
+  experiencia: [
+    { titulo: "Implementación y desarrollo en Zoho", org: "121 Customer Technology", periodo: "Nov 2020 – Actualidad",
+      desc: "Trabajo con la suite de Zoho: CRM, Desk, Projects, Analytics, SalesIQ, Social, Campaigns, WorkDrive, Cliq, Mail, Sprints, Flow, Survey y Creator.",
+      tags: ["Zoho CRM", "Zoho Creator", "Zoho Desk", "Zoho Analytics"] },
+    { titulo: "Implementación en Salesforce", org: "121 Customer Technology", periodo: "Ene 2022 – Actualidad",
+      desc: "Trabajo en proyectos de Salesforce en paralelo con los de Zoho.",
+      tags: ["Salesforce", "CRM"] }
+  ],
+  proyectos: [
+    { titulo: "Onsite – app de gestión de visitas", org: "Desarrollo para un cliente · 121 Customer Technology", periodo: "",
+      desc: "Aplicación a medida en Zoho Creator integrada con Zoho CRM: widget de monitoreo para el área administrativa y automatizaciones con blueprint entre ambas aplicaciones.",
+      tags: ["Zoho Creator", "Zoho CRM", "Widgets", "Blueprint"] },
+    { titulo: "Sistema de gestión para kiosco", org: "Proyecto propio · Google Apps Script · GitHub", periodo: "",
+      desc: "App web con una sola URL y tres roles por clave (administración, gerente, empleado): ventas por ticket, stock automático, cierres de caja separando efectivo, Mercado Pago y cigarrillos, deudas y pagos a proveedores. En desarrollo: versión multi-kiosco por suscripción.",
+      tags: ["Apps Script", "Google Sheets", "JavaScript", "Roles y login"] },
+    { titulo: "App de gestión One Touch – Football Culture", org: "Proyecto propio · GitHub Pages", periodo: "",
+      desc: "Aplicación de gestión para un negocio de camisetas de fútbol, publicada gratis en GitHub Pages y conectada a Google Sheets como base de datos.",
+      tags: ["HTML/CSS", "JavaScript", "GitHub Pages", "Google Sheets"] }
+  ],
+  formacion: [
+    { titulo: "Analista en Ciencia de Datos e IA", org: "IUDPT – Instituto Universitario para el Desarrollo Profesional y Tecnológico", periodo: "En curso", desc: "", tags: ["Ciencia de datos", "Inteligencia artificial"] },
+    { titulo: "Perito Mercantil con Orientación en Computación", org: "Instituto Compañía de María", periodo: "Completo", desc: "Secundario.", tags: [] }
+  ],
+  certificaciones: [
+    { titulo: "Administrador certificado Nivel I – Zoho CRM", org: "Zoho", periodo: "Jul 2026",
+      desc: "Certificación de acreditación. ID de certificado: NtFuAorm8a. Válida por 2 años desde la fecha de examen (18/07/2026).",
+      tags: ["Zoho CRM", "Administración"], img: "certificados/zoho-crm-administrador-nivel-1.jpg" },
+    { titulo: "Programa En Modo Consultivo – 2ª edición", org: "AMG Consulting · Proyecto Umbrales · La Fábrica de Valor", periodo: "2026",
+      desc: "Certificado de participación en el programa.",
+      tags: ["Consultoría"], img: "certificados/modo-consultivo-2026.jpg" }
+  ],
+  habilidades: {
+    "Zoho": ["CRM", "Creator", "Desk", "Projects", "Analytics", "SalesIQ", "Social", "Campaigns", "WorkDrive", "Cliq", "Mail", "Sprints", "Flow", "Survey"],
+    "CRM": ["Salesforce", "Widgets", "Blueprints y automatizaciones"],
+    "Desarrollo web": ["JavaScript", "HTML y CSS", "Google Apps Script", "Google Sheets", "GitHub Pages"],
+    "Idiomas": ["Español nativo", "Inglés básico (lectura de documentación y comprensión oral)"]
+  },
+  contacto: {
+    "Email": "nicolasrios609@gmail.com",
+    "GitHub": "https://github.com/Valr0k",
+    "LinkedIn": "https://www.linkedin.com/in/nicolas-rios-a0bbbb19b/",
+    "Ubicación": "CABA, Argentina"
+  }
+};
+/* ================== fin de DATOS ================== */
+const FOTO = "data:image/jpeg;base64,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";
+
+const CLAVE = "portfolio-nr-v3";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clonar = o => JSON.parse(JSON.stringify(o));
+let datos = clonar(DATOS);
+try { const g = localStorage.getItem(CLAVE); if (g) datos = JSON.parse(g); } catch (e) {}
+if (!datos.certificaciones) datos.certificaciones = [];
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {} };
+
+const secciones = [
+  ["inicio", "Inicio", "var(--azul)"], ["experiencia", "Experiencia", "var(--verde)"],
+  ["proyectos", "Proyectos", "var(--rojo)"], ["formacion", "Formación", "var(--azul)"],
+  ["certificaciones", "Certificaciones", "var(--amar)"], ["habilidades", "Habilidades", "var(--verde)"], ["contacto", "Contacto", "var(--mut)"]
+];
+const nav = document.getElementById("nav");
+nav.insertAdjacentHTML("beforeend", secciones.map(([id, t, c]) =>
+  `<a href="#${id}" data-s="${id}"><span class="ic" style="background:${c}"></span>${t}</a>`).join(""));
+
+let filtro = "";
+const coincide = r => !filtro || [r.titulo, r.org, r.desc, r.periodo, ...(r.tags || [])].join(" ").toLowerCase().includes(filtro);
+const edit = () => document.body.classList.contains("edit");
+
+const tarjeta = (r, tipo, i) => `<article class="card">
+  ${r.periodo ? `<span class="per">${esc(r.periodo)}</span>` : ""}
+  <h3>${esc(r.titulo)}</h3>
+  ${r.org ? `<div class="org">${esc(r.org)}</div>` : ""}
+  ${r.desc ? `<p>${esc(r.desc)}</p>` : ""}
+  ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+  ${edit() ? `<button class="borrar" data-t="${tipo}" data-i="${i}">Eliminar</button>` : ""}
+</article>`;
+
+function render() {
+  const ini = datos.nombre.split(/\s+/).map(p => p[0]).slice(0, 2).join("").toUpperCase();
+  const av = document.getElementById("iniciales");
+  if (FOTO) av.innerHTML = `<img src="${FOTO}" alt="Foto de ${esc(datos.nombre)}">`; else av.textContent = ini;
+  document.getElementById("nombre").textContent = datos.nombre;
+  document.getElementById("titular").textContent = datos.titular;
+  document.getElementById("resumen").textContent = datos.resumen;
+  const nHab = Object.values(datos.habilidades).flat().length;
+  document.getElementById("mosaicos").innerHTML = [
+    ["v", datos.experiencia.length, "Experiencias"], ["r", datos.proyectos.length, "Proyectos"],
+    ["a", datos.certificaciones.length, "Certificaciones"], ["y", nHab, "Habilidades"]
+  ].map(([c, n, t]) => `<div class="mos ${c}"><b>${n}</b><span>${t}</span></div>`).join("");
+
+  for (const tipo of ["experiencia", "proyectos", "formacion"]) {
+    const lista = datos[tipo].map((r, i) => [r, i]).filter(([r]) => coincide(r));
+    document.getElementById("l-" + tipo).innerHTML = lista.length
+      ? lista.map(([r, i]) => tarjeta(r, tipo, i)).join("")
+      : `<p class="vacio">Sin registros${filtro ? " para esa búsqueda" : ""}.</p>`;
+    document.getElementById("c-" + tipo).textContent = `${lista.length} registro${lista.length === 1 ? "" : "s"}`;
+  }
+  const certs = datos.certificaciones.map((r, i) => [r, i]).filter(([r]) => coincide(r));
+  document.getElementById("l-certificaciones").innerHTML = certs.length ? certs.map(([r, i]) => `<article class="cert">
+    <button class="ver" type="button" data-img="${esc(r.img)}" aria-label="Ver certificado ${esc(r.titulo)}" ${r.img ? "" : "disabled"}>
+      ${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<span class="sinimg">Sin imagen</span>`}</button>
+    <div class="cuerpo">
+      ${r.periodo ? `<span class="per">${esc(r.periodo)}</span>` : ""}
+      <h3>${esc(r.titulo)}</h3>
+      ${r.org ? `<div class="org">${esc(r.org)}</div>` : ""}
+      ${r.desc ? `<p style="margin:4px 0 0;font-size:15px">${esc(r.desc)}</p>` : ""}
+      ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : ""}
+      ${edit() ? `<button class="borrar" data-t="certificaciones" data-i="${i}">Eliminar</button>` : ""}
+    </div></article>`).join("") : `<p class="vacio">Sin certificaciones${filtro ? " para esa búsqueda" : ""}.</p>`;
+  document.getElementById("c-certificaciones").textContent = `${certs.length} certificado${certs.length === 1 ? "" : "s"}`;
+  document.getElementById("l-habilidades").innerHTML = Object.entries(datos.habilidades).map(([g, hs]) =>
+    `<div><h3>${esc(g)}</h3>${hs.filter(h => !filtro || h.toLowerCase().includes(filtro) || g.toLowerCase().includes(filtro))
+      .map(h => `<span class="chip">${esc(h)}</span>`).join("")}</div>`).join("");
+  document.getElementById("l-contacto").innerHTML = Object.entries(datos.contacto).map(([k, v]) => {
+    let val = `<span class="vacio">A completar</span>`;
+    if (v) {
+      if (/^https?:\/\//.test(v)) val = `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?/, ""))}</a>`;
+      else if (v.includes("@")) val = `<a href="mailto:${esc(v)}">${esc(v)}</a>`;
+      else val = `<span>${esc(v)}</span>`;
+    }
+    return `<div class="dato"><small>${esc(k)}</small>${val}</div>`;
+  }).join("");
+  document.getElementById("pie").textContent = [datos.nombre, datos.ubicacion, "Actualizado " + new Date().getFullYear()].filter(Boolean).join(" · ");
+}
+
+function marcarNav() {
+  const h = location.hash.slice(1);
+  document.body.classList.toggle("edit", h === "editar");
+  nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.s === (h || "inicio")));
+  render();
+}
+window.addEventListener("hashchange", marcarNav);
+
+const obs = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting)
+    nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.s === e.target.id));
+}, { rootMargin: "-40% 0px -55% 0px" });
+secciones.forEach(([id]) => obs.observe(document.getElementById(id)));
+
+document.getElementById("q").addEventListener("input", e => { filtro = e.target.value.trim().toLowerCase(); render(); });
+
+const leerImg = f => new Promise((ok, mal) => {
+  const r = new FileReader();
+  r.onload = () => { const im = new Image();
+    im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)); const c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      ok(c.toDataURL("image/jpeg", .82)); };
+    im.onerror = mal; im.src = r.result; };
+  r.onerror = mal; r.readAsDataURL(f);
+});
+document.getElementById("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (!v("f-titulo")) return;
+  const reg = { titulo: v("f-titulo"), org: v("f-org"), periodo: v("f-periodo"), desc: v("f-desc"),
+    tags: v("f-tags").split(",").map(t => t.trim()).filter(Boolean) };
+  const f = document.getElementById("f-img").files[0];
+  if (f) { try { reg.img = await leerImg(f); } catch (err) {} }
+  datos[v("f-tipo")].unshift(reg);
+  guardar(); e.target.reset(); render();
+});
+const visor = document.getElementById("visor");
+const cerrar = () => visor.classList.remove("abierto");
+document.addEventListener("click", e => {
+  const b = e.target.closest(".ver"); if (!b || !b.dataset.img) return;
+  document.getElementById("visor-img").src = b.dataset.img; visor.classList.add("abierto");
+  document.getElementById("visor-cerrar").focus();
+});
+document.getElementById("visor-cerrar").addEventListener("click", cerrar);
+visor.addEventListener("click", e => { if (e.target === visor) cerrar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest(".borrar"); if (!b) return;
+  datos[b.dataset.t].splice(+b.dataset.i, 1); guardar(); render();
+});
+document.getElementById("copiar").addEventListener("click", async () => {
+  const txt = "const DATOS = " + JSON.stringify(datos, null, 2) + ";";
+  const out = document.getElementById("salida");
+  out.style.display = "block"; out.value = txt; out.select();
+  try { await navigator.clipboard.writeText(txt); document.getElementById("copiar").textContent = "¡Copiado!"; } catch (err) {}
+});
+document.getElementById("reset").addEventListener("click", () => {
+  datos = clonar(DATOS); try { localStorage.removeItem(CLAVE); } catch (e) {} render();
+});
+
+marcarNav();
+}
+</script>
+</body>
+</html>
