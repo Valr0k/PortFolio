@@ -3,199 +3,220 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicolás Ríos · Desarrollador CRM</title>
-<meta name="description" content="Nicolás Ríos: desarrollador CRM especializado en Zoho y Salesforce. Más de 6 años de experiencia en implementación, automatización y desarrollo a medida.">
+<title>Nicolás Ríos · Consultor y Desarrollador CRM</title>
+<meta name="description" content="Nicolás Ríos: desarrollador CRM especializado en Zoho y Salesforce, con más de 6 años de experiencia en implementación, automatización y desarrollo a medida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sobrio y seguro, de consultor senior; pocas palabras, cada una con peso.
-   IDEA: el CV funciona como una app de una suite de negocio: barra de pestañas, tarjetas de registros, "+ Agregar registro".
-   PICTURE: el panel de inicio con foto, titular y cuatro indicadores de color que resumen la trayectoria.
-   COLOUR and TYPE: blanco y gris muy claro; cuatro acentos (rojo, verde, azul, amarillo); Lato.
-   LAYOUT: barra superior + pestañas horizontales fijas; tarjetas en grilla que se apilan en el celular. */
+/* VOICE: consultor senior; seguro, preciso, sin adornos.
+   IDEA: el mapa de un ecosistema CRM integrado: el CRM al centro y las aplicaciones conectadas a su alrededor.
+   PICTURE: diagrama del ecosistema en el primer pantallazo, con flujo de datos animado entre nodos.
+   COLOUR and TYPE: blanco y grafito; los cuatro acentos de la suite (rojo, verde, azul, amarillo) solo en nodos e íconos; Plus Jakarta Sans + Inter.
+   LAYOUT: bandas de ancho completo; héroe en dos columnas, franja de indicadores, secciones en grilla, cierre oscuro de contacto. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f3f5f8,#11151c);--panel:light-dark(#ffffff,#1a2029);--ink:light-dark(#1d2430,#e8ecf2);
-  --mut:light-dark(#5d6878,#9aa5b5);--line:light-dark(#e2e6ec,#2a323e);--side:light-dark(#ffffff,#161b23);
-  --rojo:#e42527;--verde:#089949;--azul:#226db4;--amar:#f9b21d;
-  --azulsuave:light-dark(#e8f1fa,#1b2c40)}
+  --bg:light-dark(#ffffff,#0f1319);--alt:light-dark(#f4f6f9,#151a22);--ink:light-dark(#151b26,#e9edf3);
+  --mut:light-dark(#5a6577,#9ba6b6);--line:light-dark(#e3e7ed,#262e3a);--card:light-dark(#ffffff,#181e27);
+  --rojo:#e42527;--verde:#089949;--azul:#226db4;--amar:#f9b21d;--oscuro:#121820}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:124px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3,.marca,.num{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 a{color:var(--azul)}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:60px;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line)}
-.logo{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:34px;height:34px;flex:none}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.band.alt{background:var(--alt)}
+/* barra superior */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px;padding:0 max(3vw,14px)}
+.logo{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:28px;height:28px;flex:none}
 .logo i{border-radius:3px}.logo i:nth-child(1){background:var(--rojo)}.logo i:nth-child(2){background:var(--verde)}.logo i:nth-child(3){background:var(--azul)}.logo i:nth-child(4){background:var(--amar)}
-.marca{font-weight:900;font-size:18px;white-space:nowrap}.marca span{font-weight:400;color:var(--mut)}
-.buscar{margin-left:auto;flex:0 1 300px;position:relative}
-.buscar input{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:0 12px 0 36px}
-.buscar svg{position:absolute;left:11px;top:11px}
-.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--azul);background:var(--azul);color:#fff;font:700 15px Lato,sans-serif;cursor:pointer;text-decoration:none}
-.btn.sec{background:transparent;color:var(--azul)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav a:focus-visible{outline:3px solid var(--amar);outline-offset:2px}
-.nav{position:sticky;top:60px;z-index:4;display:flex;gap:2px;overflow-x:auto;background:var(--side);border-bottom:1px solid var(--line);padding:0 max(3vw,8px);scrollbar-width:none}
-.nav .ic{width:12px;height:12px;border-radius:3px}
-.nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;border-bottom:3px solid transparent}
-.nav a:hover{background:var(--bg)}.nav a.on{color:var(--azul);border-bottom-color:var(--azul)}
-.ic{width:26px;height:26px;border-radius:6px;flex:none}
-.main{padding:24px max(3vw,16px) 60px;max-width:1180px;width:100%;margin:0 auto}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:22px}
-h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
-h2{font-size:22px;margin:0;display:flex;align-items:center;gap:10px}
-.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-.intro{color:var(--mut);margin:0 0 16px;max-width:75ch;font-size:15px}
-.cuenta{color:var(--mut);font-size:14px}
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
-.avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;background:var(--azul);color:#fff;display:grid;place-items:center;font:900 32px Lato,sans-serif;margin-bottom:14px}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.titular{font-size:19px;font-weight:700;color:var(--azul);margin:0 0 12px}
-.resumen{margin:0 0 18px;max-width:64ch}
-.acciones{display:flex;gap:10px;flex-wrap:wrap}
-.mosaicos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mos{border-radius:12px;padding:16px;color:#fff;min-height:124px;display:flex;flex-direction:column;justify-content:space-between}
-.mos b{font-size:42px;line-height:1}.mos span{font-size:14px;font-weight:700;line-height:1.3}
-.mos.r{background:var(--rojo)}.mos.v{background:var(--verde)}.mos.a{background:var(--azul)}.mos.y{background:var(--amar);color:#2b2100}
-.reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.marca{font-weight:800;font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav a{flex:none;padding:0 12px;height:64px;display:flex;align-items:center;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}.nav a.on{color:var(--ink);border-bottom-color:var(--azul)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--azul);background:var(--azul);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{border-color:var(--ink)}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amar);outline-offset:2px}
+/* héroe */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.quien{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;background:var(--azul)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.estado{font-size:14px;color:var(--mut);line-height:1.4}.estado b{display:block;color:var(--ink);font-size:16px}
+.disp{display:inline-flex;align-items:center;gap:6px}.disp:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde)}
+h1{font-size:clamp(36px,5.2vw,52px);line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1 span{color:var(--mut);font-weight:700}
+.lead{font-size:18px;color:var(--mut);margin:0 0 28px;max-width:58ch}
+.acciones{display:flex;gap:12px;flex-wrap:wrap}
+.mapa{position:relative;aspect-ratio:520/420;width:100%}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa .flujo{stroke-dasharray:4 8;animation:flujo 1.6s linear infinite}
+@keyframes flujo{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mapa .flujo{animation:none}}
+/* indicadores */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:26px 20px}.stat+.stat{border-left:1px solid var(--line)}
+.num{font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.stat p{margin:8px 0 0;color:var(--mut);font-size:14px;line-height:1.4}
+/* secciones */
+.titulo{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+h2{font-size:clamp(28px,3.4vw,36px);line-height:1.1;margin:0;font-weight:800;letter-spacing:-.015em}
+.sub{color:var(--mut);margin:8px 0 0;max-width:60ch}
+.exp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.exp:last-child{border-bottom:1px solid var(--line)}
+.per{font-size:14px;font-weight:600;color:var(--azul);white-space:nowrap}
+.exp h3{margin:6px 0 4px;font-size:20px}
+.empresa{font-weight:600}.mod{color:var(--mut);font-size:14px;margin-top:2px}
+.exp ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.exp li{position:relative;padding-left:22px}
+.exp li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:2px;background:var(--azul)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--alt);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.band.alt .tag{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0;font-size:18px;line-height:1.3}
-.org{color:var(--mut);font-size:15px;font-weight:700}
-.per{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--azulsuave);color:var(--azul);white-space:nowrap}
-.card p{margin:4px 0 0;font-size:15px}
-.card ul{margin:6px 0 0;padding-left:20px;font-size:15px}.card li{margin:4px 0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{font-size:13px;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--mut)}
-.linea{position:relative;padding-left:26px}
-.linea:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.linea .card{position:relative;margin-bottom:14px}
-.linea .card:before{content:"";position:absolute;left:-24px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--verde);border:3px solid var(--panel)}
-.esp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.esp .card{gap:8px}
-.esp .ic{width:34px;height:34px;border-radius:8px;display:grid;place-items:center}
-.esp .ic svg{width:18px;height:18px}
-.chip{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700}
-.tec{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.tec h3{font-size:15px;margin:0 0 8px;color:var(--mut)}
-.contacto{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.dato{border:1px solid var(--line);border-radius:10px;padding:14px}.dato small{display:block;color:var(--mut);font-size:13px}
-.dato a,.dato span{font-weight:700;overflow-wrap:anywhere}
-.vacio{color:var(--mut);font-style:italic}
-.borrar{align-self:flex-start;margin-top:6px;border:1px solid var(--rojo);color:var(--rojo);background:none;border-radius:6px;min-height:36px;padding:0 10px;font:700 13px Lato,sans-serif;cursor:pointer}
-#editor{display:none;border:2px dashed var(--azul)}
-body.edit #editor{display:block}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.form label{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card.dest{grid-column:1/-1;border-color:var(--rojo);border-width:2px}.card.dest h3{font-size:22px}.card.dest p{font-size:16px;max-width:80ch}
+.ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;margin-bottom:6px}
+.ico svg{width:20px;height:20px}
+.card .tags{margin-top:auto;padding-top:10px}
+.ctx{font-size:13px;font-weight:600;color:var(--mut)}
+.nota{font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:12px;margin:0 0 24px;max-width:70ch}
+.tec{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.tec h3{font-size:14px;margin:0 0 10px;color:var(--mut);font-weight:700}
+/* certificaciones */
+.cert{display:grid;grid-template-columns:150px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cert .ver{all:unset;cursor:zoom-in;background:var(--alt);display:block}
+.cert .ver img{width:100%;height:100%;min-height:150px;object-fit:cover;object-position:top;display:block}
+.cert .ver:focus-visible{outline:3px solid var(--amar);outline-offset:-3px}
+.cert .cuerpo{padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.cert h3{margin:0;font-size:17px;line-height:1.3}.cert p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.edu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+/* contacto */
+.cierre{background:var(--oscuro);color:#e9edf3}
+.cierre h2{color:#fff}.cierre .sub{color:#9ba6b6}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:32px}
+.link{display:block;padding:18px 20px;border:1px solid #2a3340;border-radius:12px;color:#fff;text-decoration:none}
+.link small{display:block;color:#9ba6b6;font-size:13px}.link b{font-weight:600;overflow-wrap:anywhere}
+a.link:hover{border-color:#fff}
+.pie{background:var(--oscuro);color:#7d8898;font-size:13px;text-align:center;padding:0 18px 28px}
+/* edición */
+#editor{display:none}body.edit #editor{display:block}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--card);border:2px dashed var(--azul);border-radius:12px;padding:20px}
+.form label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:4px}
 .form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{font:16px Lato,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-textarea{resize:vertical}
+.form input,.form select,.form textarea{font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .aviso{font-size:14px;color:var(--mut);margin:10px 0 0}
 #salida{width:100%;min-height:120px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;display:none}
-.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.cert{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
-.cert button.ver{all:unset;cursor:zoom-in;display:block;background:var(--bg);aspect-ratio:4/3;overflow:hidden}
-.cert button.ver:focus-visible{outline:3px solid var(--amar);outline-offset:-3px}
-.cert img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.cert .cuerpo{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.cert h3{margin:0;font-size:17px;line-height:1.3}.cert p{margin:4px 0 0;font-size:15px}
-.sinimg{display:grid;place-items:center;height:100%;color:var(--mut);font-size:14px}
-#visor{position:fixed;inset:0;z-index:20;background:rgba(10,14,20,.88);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
+.borrar{align-self:flex-start;margin-top:8px;border:1px solid var(--rojo);color:var(--rojo);background:none;border-radius:6px;min-height:36px;padding:0 10px;font:600 13px Inter,sans-serif;cursor:pointer}
+.vacio{color:var(--mut);font-style:italic}
+#visor{position:fixed;inset:0;z-index:20;background:rgba(10,14,20,.9);display:none;align-items:center;justify-content:center;padding:16px;flex-direction:column;gap:12px}
 #visor.abierto{display:flex}
 #visor img{max-width:100%;max-height:calc(100vh - 110px);border-radius:8px;background:#fff}
-#visor .btn{background:#fff;color:#1d2430;border-color:#fff}
-.pie{color:var(--mut);font-size:13px;text-align:center;padding:10px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){
-  .marca span,.buscar{display:none}
+#visor .btn{background:#fff;color:#151b26;border-color:#fff}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .mapa{max-width:520px;margin:0 auto}
+  .top .btn{display:none}
+  .exp{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media(max-width:700px){
+  .marca .txt{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
   .form{grid-template-columns:minmax(0,1fr)}
-  .mos{min-height:100px}.mos b{font-size:34px}
-  .panel{padding:16px}
+  .cert{grid-template-columns:110px minmax(0,1fr)}
+  .acciones .btn{flex:1 1 auto}
 }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="marca">Nicolás Ríos <span>· Desarrollador CRM</span></div>
-  <label class="buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    <input id="q" type="search" placeholder="Buscar: Creator, Analytics, Salesforce…" aria-label="Buscar"></label>
-</header>
+<header class="top"><div class="wrap">
+  <a class="marca" href="#inicio"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="txt">Nicolás Ríos</span></a>
+  <nav class="nav" id="nav" aria-label="Secciones"></nav>
+  <a class="btn" href="#contacto">Contacto</a>
+</div></header>
 
-<nav class="nav" id="nav"></nav>
-
-<main class="main">
-  <section class="panel" id="inicio">
-    <div class="hero">
-      <div>
-        <div class="avatar" id="avatar">NR</div>
-        <h1 id="nombre">Nicolás Ríos</h1>
-        <p class="titular" id="titular"></p>
-        <p class="resumen" id="resumen"></p>
-        <div class="acciones" id="acciones"></div>
+<main>
+  <section class="band" id="inicio"><div class="wrap hero">
+    <div>
+      <div class="quien">
+        <div class="avatar" id="avatar"></div>
+        <div class="estado"><b id="nombre">Nicolás Ríos</b><span class="disp" id="ubic"></span></div>
       </div>
-      <div class="mosaicos" id="mosaicos"></div>
+      <h1 id="titular"></h1>
+      <p class="lead" id="resumen"></p>
+      <div class="acciones" id="acciones"></div>
     </div>
+    <div class="mapa" id="mapa" role="img" aria-label="Ecosistema de aplicaciones con el CRM al centro"></div>
+  </div>
+  <div class="wrap"><div class="stats" id="stats" style="margin-top:clamp(40px,6vw,72px)"></div></div>
   </section>
 
-  <section class="panel" id="editor" aria-label="Agregar registro">
-    <div class="cab"><h2>+ Agregar registro</h2><span class="cuenta">Modo edición</span></div>
+  <section class="band alt" id="editor" aria-label="Agregar registro"><div class="wrap">
+    <div class="titulo"><h2>Agregar registro</h2><span class="sub">Modo edición</span></div>
     <form class="form" id="form">
       <label>Sección
         <select id="f-tipo">
-          <option value="experiencia">Experiencia</option>
           <option value="proyectos">Proyecto</option>
           <option value="certificaciones">Certificación</option>
+          <option value="experiencia">Experiencia</option>
           <option value="formacion">Formación</option>
         </select></label>
       <label>Período / fecha <input id="f-periodo" placeholder="Ej: 2025"></label>
       <label>Título <input id="f-titulo" required placeholder="Ej: Implementación de Zoho Desk"></label>
-      <label>Organización / contexto <input id="f-org" placeholder="Ej: Cliente del sector retail"></label>
+      <label>Contexto <input id="f-org" placeholder="Ej: Cliente del sector retail"></label>
       <label class="full">Descripción <textarea id="f-desc" rows="3" placeholder="Qué problema resolviste y cómo"></textarea></label>
       <label class="full">Imagen (solo certificaciones, JPG o PNG) <input id="f-img" type="file" accept="image/*"></label>
-      <label class="full">Etiquetas (separadas por coma) <input id="f-tags" placeholder="Ej: Zoho Desk, Blueprint"></label>
+      <label class="full">Etiquetas (separadas por coma) <input id="f-tags" placeholder="Ej: Zoho Desk, Blueprints"></label>
       <div class="acciones full">
         <button class="btn" type="submit">Guardar registro</button>
         <button class="btn sec" type="button" id="copiar">Copiar datos para publicar</button>
         <button class="btn sec" type="button" id="reset">Volver a los datos originales</button>
       </div>
     </form>
-    <p class="aviso">Lo que agregues acá queda guardado solo en este navegador. Para publicarlo, tocá "Copiar datos para publicar" y pegá el texto en lugar del bloque <b>DATOS</b> del archivo index.html.</p>
+    <p class="aviso">Lo que agregues queda guardado solo en este navegador. Para publicarlo, tocá "Copiar datos para publicar" y pegá el texto en lugar del bloque DATOS del archivo index.html.</p>
     <textarea id="salida" readonly aria-label="Datos para copiar"></textarea>
-  </section>
+  </div></section>
 
-  <section class="panel" id="experiencia">
-    <div class="cab"><h2><span class="ic" style="background:var(--verde)"></span>Experiencia</h2></div>
-    <div class="linea" id="l-experiencia"></div>
-  </section>
+  <section class="band alt" id="experiencia"><div class="wrap">
+    <div class="titulo"><div><h2>Experiencia</h2><p class="sub">Más de seis años en consultoría y desarrollo CRM.</p></div></div>
+    <div id="l-experiencia"></div>
+  </div></section>
 
-  <section class="panel" id="especialidades">
-    <div class="cab"><h2><span class="ic" style="background:var(--azul)"></span>Especialidades</h2></div>
-    <p class="intro" id="i-especialidades"></p>
-    <div class="esp" id="l-especialidades"></div>
+  <section class="band" id="especialidades"><div class="wrap">
+    <div class="titulo"><div><h2>Especialidades</h2><p class="sub">Lo que hago para clientes, desde el relevamiento inicial hasta la puesta en producción y la capacitación de sus equipos.</p></div></div>
+    <div class="grid" id="l-especialidades"></div>
     <div class="tec" id="l-tecnologias"></div>
-  </section>
+  </div></section>
 
-  <section class="panel" id="proyectos">
-    <div class="cab"><h2><span class="ic" style="background:var(--rojo)"></span>Proyectos destacados</h2><span class="cuenta" id="c-proyectos"></span></div>
-    <p class="intro" id="i-proyectos"></p>
-    <div class="reg" id="l-proyectos"></div>
-  </section>
+  <section class="band alt" id="proyectos"><div class="wrap">
+    <div class="titulo"><div><h2>Proyectos destacados</h2></div></div>
+    <p class="nota" id="nota"></p>
+    <div class="grid" id="l-proyectos"></div>
+  </div></section>
 
-  <section class="panel" id="certificaciones">
-    <div class="cab"><h2><span class="ic" style="background:var(--amar)"></span>Certificaciones</h2><span class="cuenta" id="c-certificaciones"></span></div>
-    <div class="certs" id="l-certificaciones"></div>
-  </section>
+  <section class="band" id="certificaciones"><div class="wrap">
+    <div class="titulo"><div><h2>Certificaciones</h2><p class="sub">Tocá un certificado para verlo completo.</p></div></div>
+    <div class="grid" id="l-certificaciones" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr))"></div>
+  </div></section>
 
-  <section class="panel" id="formacion">
-    <div class="cab"><h2><span class="ic" style="background:var(--azul)"></span>Formación</h2></div>
-    <div class="reg" id="l-formacion"></div>
-  </section>
+  <section class="band alt" id="formacion"><div class="wrap">
+    <div class="titulo"><div><h2>Formación</h2></div></div>
+    <div class="edu" id="l-formacion"></div>
+  </div></section>
 
-  <section class="panel" id="contacto">
-    <div class="cab"><h2><span class="ic" style="background:var(--mut)"></span>Contacto</h2></div>
-    <div class="contacto" id="l-contacto"></div>
-  </section>
-  <p class="pie" id="pie"></p>
+  <section class="band cierre" id="contacto"><div class="wrap">
+    <h2>Trabajemos juntos</h2>
+    <p class="sub">Implementaciones, desarrollos a medida y mejora de procesos en Zoho y Salesforce.</p>
+    <div class="links" id="l-contacto"></div>
+  </div></section>
 </main>
+<footer class="pie" id="pie"></footer>
 
 <div id="visor" role="dialog" aria-modal="true" aria-label="Certificado">
   <img id="visor-img" alt="">
@@ -209,55 +230,80 @@ textarea{resize:vertical}
    ====================================================== */
 const DATOS = {
   nombre: "Nicolás Ríos",
-  titular: "Desarrollador CRM · Zoho & Salesforce",
+  rol: "Consultor y Desarrollador CRM",
+  titular: "Consultor y Desarrollador CRM especializado en Zoho y Salesforce",
   ubicacion: "CABA, Argentina",
-  inicioCarrera: "2020-11",
-  resumen: "Desarrollador CRM con más de seis años de experiencia en el ecosistema Zoho y, desde 2022, en Salesforce. Diseño, implemento y extiendo soluciones para clientes de 121 Customer Technology: configuración de CRM, automatización de procesos, aplicaciones a medida en Zoho Creator, widgets, integraciones entre aplicaciones y reportes. Administrador certificado de Zoho CRM. Actualmente curso la carrera de Analista en Ciencia de Datos e IA.",
+  inicioCarrera: "2020-12",
+  resumen: "Más de seis años diseñando, implementando y extendiendo soluciones CRM para clientes: relevamiento, configuración, automatización con Deluge, desarrollos a medida, integraciones, reportes y capacitación. Administrador certificado de Zoho CRM, actualmente en formación en Ciencia de Datos e IA con Python.",
   experiencia: [
-    { titulo: "Desarrollador CRM – Zoho & Salesforce", org: "121 Customer Technology", periodo: "Nov 2020 – Actualidad",
+    { titulo: "Consultor / Desarrollador Zoho", org: "121 Customer Technology", periodo: "Ago 2024 – Actualidad", modalidad: "Jornada completa · Híbrido",
       puntos: [
-        "Implementación y configuración de Zoho CRM para clientes: módulos, layouts, reglas de negocio, roles, permisos y blueprints.",
         "Desarrollo de aplicaciones a medida en Zoho Creator y widgets integrados en Zoho CRM.",
+        "Programación en Deluge: funciones personalizadas, workflows y automatizaciones sobre CRM, Creator, Desk y otras aplicaciones de la suite.",
         "Automatización de procesos e integración entre aplicaciones con Zoho Flow y blueprints.",
-        "Puesta en marcha de atención al cliente y comunicación con Zoho Desk, SalesIQ, Cliq y Mail.",
-        "Reportes y tableros de gestión en Zoho Analytics; gestión de proyectos con Zoho Projects y Sprints.",
-        "Desde enero de 2022, implementación y soporte de soluciones en Salesforce en paralelo con Zoho."
+        "Reportes y tableros de gestión en Zoho Analytics."
       ],
-      tags: ["Zoho One", "Zoho CRM", "Zoho Creator", "Salesforce"] }
+      tags: ["Deluge", "Zoho CRM", "Zoho Creator", "Zoho Flow", "Zoho Analytics"] },
+    { titulo: "Consultor / Desarrollador Zoho", org: "SMF360 – Ingenio Futuro", periodo: "Dic 2023 – Ago 2024", modalidad: "Jornada completa · Remoto",
+      puntos: [
+        "Desarrollo de configuraciones y automatizaciones tanto para el CRM interno de la compañía como para los sistemas de sus clientes.",
+        "Relevamiento de requerimientos, configuración y parametrización de la suite Zoho One según las necesidades de cada cliente.",
+        "Capacitación funcional a clientes y a nuevos colaboradores; capacitación técnica a clientes que la requieran.",
+        "Enfoque consultivo: identificación de oportunidades y propuesta de nuevas herramientas alineadas a los objetivos del cliente."
+      ],
+      tags: ["Zoho One", "Zoho CRM", "Deluge", "Capacitación", "Consultoría"] },
+    { titulo: "Consultor / Desarrollador Salesforce", org: "121 Customer Technology", periodo: "Feb 2022 – Dic 2023", modalidad: "Jornada parcial",
+      puntos: [
+        "Desarrollo e implementación de soluciones en Salesforce, en paralelo con los proyectos de Zoho.",
+        "Trabajo colaborativo con equipos de consultoría y clientes.",
+        "Formación orientada a la certificación Salesforce Administrator."
+      ],
+      tags: ["Salesforce", "Trabajo en equipo"] },
+    { titulo: "Consultor / Desarrollador Zoho", org: "121 Customer Technology", periodo: "Dic 2020 – Dic 2023", modalidad: "Jornada completa",
+      puntos: [
+        "Responsable de la configuración integral de la suite Zoho para clientes: Zoho CRM, Desk y Projects.",
+        "Implementaciones de punta a punta, desde la configuración inicial hasta la avanzada, llevando cada producto de cero a producción.",
+        "Configuración de módulos, layouts, reglas de negocio, roles, permisos y blueprints."
+      ],
+      tags: ["Zoho CRM", "Zoho Desk", "Zoho Projects", "Salesforce"] }
   ],
   especialidades: [
-    { area: "CRM y procesos comerciales", icono: "crm", color: "var(--azul)", desc: "Modelado del proceso de venta, pipelines, reglas, roles y blueprints.", apps: ["Zoho CRM", "Salesforce"] },
-    { area: "Desarrollo low-code a medida", icono: "code", color: "var(--rojo)", desc: "Aplicaciones de negocio y widgets que extienden el CRM.", apps: ["Zoho Creator", "Widgets"] },
-    { area: "Automatización e integraciones", icono: "flow", color: "var(--verde)", desc: "Flujos entre aplicaciones que eliminan tareas manuales.", apps: ["Zoho Flow", "Blueprints"] },
-    { area: "Atención al cliente", icono: "chat", color: "var(--amar)", desc: "Mesa de ayuda, chat en vivo y comunicación interna.", apps: ["Zoho Desk", "SalesIQ", "Cliq", "Mail"] },
-    { area: "Analítica y reportes", icono: "chart", color: "var(--azul)", desc: "Tableros e indicadores para la toma de decisiones.", apps: ["Zoho Analytics"] },
-    { area: "Marketing y encuestas", icono: "mega", color: "var(--rojo)", desc: "Campañas, redes sociales y relevamiento de clientes.", apps: ["Campaigns", "Social", "Survey"] },
-    { area: "Proyectos y colaboración", icono: "board", color: "var(--verde)", desc: "Planificación ágil y gestión documental.", apps: ["Zoho Projects", "Sprints", "WorkDrive"] }
+    { area: "Aplicaciones a medida con Zoho Creator", icono: "app", color: "rojo", destacada: true,
+      desc: "Diseño y desarrollo de aplicaciones de negocio completas sobre Zoho Creator, desde el relevamiento hasta la puesta en producción: modelo de datos, formularios, reportes, páginas, flujos de trabajo y lógica en Deluge, integradas con Zoho CRM y el resto de la suite. Soluciones para procesos que un CRM estándar no cubre.",
+      apps: ["Zoho Creator", "Deluge", "Formularios y reportes", "Páginas y dashboards", "Integración con Zoho CRM"] },
+    { area: "CRM y procesos comerciales", icono: "crm", color: "azul", desc: "Implementaciones de punta a punta, de la configuración inicial a producción: pipelines, reglas, roles, permisos y blueprints.", apps: ["Zoho CRM", "Salesforce"] },
+    { area: "Extensiones del CRM", icono: "code", color: "rojo", desc: "Widgets en JavaScript y funciones personalizadas en Deluge que llevan el CRM más allá de su configuración estándar.", apps: ["Widgets", "JavaScript", "Deluge"] },
+    { area: "Automatización e integraciones", icono: "flow", color: "verde", desc: "Funciones en Deluge y flujos entre aplicaciones que eliminan tareas manuales y mantienen los datos sincronizados.", apps: ["Deluge", "Zoho Flow", "Blueprints", "Workflows"] },
+    { area: "Consultoría y relevamiento", icono: "brief", color: "amar", desc: "Relevamiento de requerimientos, parametrización de la suite a la medida de cada cliente y propuesta de nuevas herramientas alineadas a sus objetivos.", apps: ["Zoho One", "Relevamiento", "Consultoría"] },
+    { area: "Capacitación", icono: "grad", color: "azul", desc: "Capacitación funcional y técnica para clientes y para nuevos integrantes de los equipos.", apps: ["Capacitación funcional", "Capacitación técnica"] },
+    { area: "Atención al cliente", icono: "chat", color: "rojo", desc: "Mesa de ayuda, chat en vivo y comunicación interna.", apps: ["Zoho Desk", "SalesIQ", "Cliq", "Mail"] },
+    { area: "Analítica y datos", icono: "chart", color: "verde", desc: "Tableros e indicadores en Zoho Analytics y análisis de datos con Python, en formación como Analista en Ciencia de Datos e IA.", apps: ["Zoho Analytics", "Python", "Ciencia de datos"] },
+    { area: "Marketing y encuestas", icono: "mega", color: "amar", desc: "Campañas, redes sociales y relevamiento de satisfacción de clientes.", apps: ["Campaigns", "Social", "Survey"] },
+    { area: "Proyectos y colaboración", icono: "board", color: "azul", desc: "Planificación ágil, seguimiento de proyectos y gestión documental.", apps: ["Zoho Projects", "Sprints", "WorkDrive"] }
   ],
   tecnologias: {
-    "Desarrollo web": ["JavaScript", "HTML y CSS", "Google Apps Script"],
+    "Lenguajes": ["Deluge", "JavaScript", "Python", "HTML y CSS", "Google Apps Script"],
+    "Plataformas": ["Zoho One", "Salesforce", "Google Workspace"],
     "Datos y despliegue": ["Google Sheets", "Git y GitHub", "GitHub Pages"],
-    "Idiomas": ["Español nativo", "Inglés técnico (lectura de documentación)"]
+    "Idiomas": ["Español nativo", "Inglés técnico"]
   },
   notaProyectos: "Una selección. La mayor parte de mi trabajo son implementaciones para clientes que, por confidencialidad, no se detallan públicamente.",
   proyectos: [
-    { titulo: "Gestión de visitas técnicas", org: "Desarrollo para cliente · 121 Customer Technology", periodo: "",
+    { titulo: "Gestión de visitas técnicas", org: "Desarrollo para cliente", periodo: "",
       desc: "Aplicación a medida en Zoho Creator integrada con Zoho CRM. Widget de monitoreo para el área administrativa y blueprints que sincronizan registros entre ambas plataformas.",
-      tags: ["Zoho Creator", "Zoho CRM", "Widgets", "Blueprints"] },
-    { titulo: "Plataforma de gestión para comercios minoristas", org: "Producto propio", periodo: "En desarrollo",
-      desc: "Aplicación web con acceso por roles, registro de ventas, control automático de stock, cierres de caja por medio de pago y cuentas corrientes con proveedores. En evolución hacia un modelo SaaS multi-cliente por suscripción.",
-      tags: ["Google Apps Script", "JavaScript", "Google Sheets", "SaaS"] },
-    { titulo: "Sistema de gestión para tienda de indumentaria deportiva", org: "Proyecto propio", periodo: "",
-      desc: "Aplicación web para la operación comercial de una marca de camisetas de fútbol, desplegada en GitHub Pages con Google Sheets como base de datos.",
+      tags: ["Zoho Creator", "Zoho CRM", "Deluge", "Widgets", "Blueprints"] },
+    { titulo: "Plataforma de gestión para comercios minoristas", org: "Producto propio · En desarrollo", periodo: "",
+      desc: "Aplicación web con acceso por roles, registro de ventas, control automático de stock, cierres de caja por medio de pago y cuentas corrientes con proveedores. En evolución hacia un modelo SaaS multi-cliente.",
+      tags: ["Apps Script", "JavaScript", "SaaS"] },
+    { titulo: "Gestión comercial para tienda de indumentaria deportiva", org: "Proyecto propio", periodo: "",
+      desc: "Aplicación web para la operación de una marca de camisetas de fútbol, desplegada en GitHub Pages con Google Sheets como base de datos.",
       tags: ["JavaScript", "GitHub Pages", "Google Sheets"] }
   ],
   certificaciones: [
-    { titulo: "Administrador certificado Nivel I – Zoho CRM", org: "Zoho", periodo: "Jul 2026",
-      desc: "Certificación de acreditación. ID: NtFuAorm8a. Vigente hasta julio de 2028.",
-      tags: ["Zoho CRM"], img: "certificados/zoho-crm-administrador-nivel-1.jpg" },
+    { titulo: "Administrador certificado Nivel I – Zoho CRM", org: "Zoho", periodo: "Julio 2026",
+      desc: "ID NtFuAorm8a · Vigente hasta julio de 2028.", tags: [], img: "certificados/zoho-crm-administrador-nivel-1.jpg" },
     { titulo: "Programa En Modo Consultivo – 2ª edición", org: "AMG Consulting · Proyecto Umbrales · La Fábrica de Valor", periodo: "2026",
-      desc: "Programa de formación en consultoría.",
-      tags: ["Consultoría"], img: "certificados/modo-consultivo-2026.jpg" }
+      desc: "Programa de formación en consultoría.", tags: [], img: "certificados/modo-consultivo-2026.jpg" }
   ],
   formacion: [
     { titulo: "Analista en Ciencia de Datos e IA", org: "IUDPT – Instituto Universitario para el Desarrollo Profesional y Tecnológico", periodo: "En curso", desc: "", tags: [] },
@@ -273,12 +319,14 @@ const DATOS = {
 /* ================== fin de DATOS ================== */
 const FOTO = "data:image/jpeg;base64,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";
 
-const CLAVE = "portfolio-nr-v4";
+const CLAVE = "portfolio-nr-v10";
+const COLORES = { azul: "var(--azul)", rojo: "var(--rojo)", verde: "var(--verde)", amar: "var(--amar)" };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clonar = o => JSON.parse(JSON.stringify(o));
 let datos = clonar(DATOS);
 try { const g = localStorage.getItem(CLAVE); if (g) datos = Object.assign(clonar(DATOS), JSON.parse(g)); } catch (e) {}
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) {} };
+const $ = id => document.getElementById(id);
 
 const ICONOS = {
   crm: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -287,158 +335,143 @@ const ICONOS = {
   chat: '<path d="M4 5h16v11H9l-5 4z"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   mega: '<path d="M3 10v4h4l8 5V5L7 10zM18 9a4 4 0 0 1 0 6"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  grad: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  app: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/>',
   board: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>'
 };
-const secciones = [
-  ["inicio", "Inicio", "var(--azul)"], ["experiencia", "Experiencia", "var(--verde)"],
-  ["especialidades", "Especialidades", "var(--azul)"], ["proyectos", "Proyectos", "var(--rojo)"],
-  ["certificaciones", "Certificaciones", "var(--amar)"], ["formacion", "Formación", "var(--azul)"],
-  ["contacto", "Contacto", "var(--mut)"]
-];
-const nav = document.getElementById("nav");
-nav.innerHTML = secciones.map(([id, t, c]) => `<a href="#${id}" data-s="${id}"><span class="ic" style="background:${c}"></span>${t}</a>`).join("");
-
-let filtro = "";
-const coincide = r => !filtro || [r.titulo, r.org, r.desc, r.periodo, ...(r.puntos || []), ...(r.tags || []), r.area, ...(r.apps || [])].join(" ").toLowerCase().includes(filtro);
+const secciones = [["experiencia","Experiencia"],["especialidades","Especialidades"],["proyectos","Proyectos"],["certificaciones","Certificaciones"],["formacion","Formación"]];
+const nav = $("nav");
+nav.innerHTML = secciones.map(([id, t]) => `<a href="#${id}" data-s="${id}">${t}</a>`).join("");
 const edit = () => document.body.classList.contains("edit");
 const tags = t => (t || []).length ? `<div class="tags">${t.map(x => `<span class="tag">${esc(x)}</span>`).join("")}</div>` : "";
 const borrar = (tipo, i) => edit() ? `<button class="borrar" data-t="${tipo}" data-i="${i}">Eliminar</button>` : "";
-const vacio = `<p class="vacio">Sin resultados para esa búsqueda.</p>`;
 
-const tarjeta = (r, tipo, i) => `<article class="card">
-  ${r.periodo ? `<span class="per">${esc(r.periodo)}</span>` : ""}
-  <h3>${esc(r.titulo)}</h3>
-  ${r.org ? `<div class="org">${esc(r.org)}</div>` : ""}
-  ${r.desc ? `<p>${esc(r.desc)}</p>` : ""}
-  ${(r.puntos || []).length ? `<ul>${r.puntos.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-  ${tags(r.tags)}${borrar(tipo, i)}
-</article>`;
+function mapa() {
+  const cx = 260, cy = 210, nodos = [
+    ["Creator", "rojo"], ["Desk", "amar"], ["Analytics", "azul"], ["Flow", "verde"],
+    ["Salesforce", "sf"], ["Campaigns", "rojo"], ["Projects", "verde"], ["SalesIQ", "amar"]
+  ];
+  const pos = nodos.map((n, i) => { const a = -Math.PI / 2 + i * Math.PI / 4; return [cx + 168 * Math.cos(a), cy + 152 * Math.sin(a), n]; });
+  const lineas = pos.map(([x, y, [, c]]) => `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="2"/>
+    <line class="flujo" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${c === "sf" ? "var(--mut)" : COLORES[c]}" stroke-width="2" stroke-linecap="round"/>`).join("");
+  const cajas = pos.map(([x, y, [t, c]]) => {
+    const sf = c === "sf", f = sf ? "var(--card)" : COLORES[c], tx = sf ? "var(--ink)" : (c === "amar" ? "#2b2100" : "#fff");
+    return `<g><rect x="${x - 54}" y="${y - 20}" width="108" height="40" rx="10" fill="${f}" ${sf ? 'stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"' : ""}/>
+      <text x="${x}" y="${y + 5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="${tx}">${t}</text></g>`;
+  }).join("");
+  $("mapa").innerHTML = `<svg viewBox="0 0 520 420" aria-hidden="true">
+    <circle cx="${cx}" cy="${cy}" r="120" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/>
+    ${lineas}
+    <circle cx="${cx}" cy="${cy}" r="62" fill="var(--azul)" opacity=".12"/>
+    <circle cx="${cx}" cy="${cy}" r="48" fill="var(--azul)"/>
+    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="20" font-weight="800" fill="#fff">CRM</text>
+    <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#dbe8f6">núcleo</text>
+    ${cajas}</svg>`;
+}
 
 function anios() {
-  const [a, m] = (datos.inicioCarrera || "2020-11").split("-").map(Number);
-  const h = new Date();
+  const [a, m] = (datos.inicioCarrera || "2020-11").split("-").map(Number), h = new Date();
   return Math.floor((h.getFullYear() * 12 + h.getMonth() - (a * 12 + m - 1)) / 12);
 }
 
 function render() {
-  const av = document.getElementById("avatar");
-  if (FOTO) av.innerHTML = `<img src="${FOTO}" alt="Foto de ${esc(datos.nombre)}">`;
-  document.getElementById("nombre").textContent = datos.nombre;
-  document.getElementById("titular").textContent = datos.titular;
-  document.getElementById("resumen").textContent = datos.resumen;
+  $("avatar").innerHTML = FOTO ? `<img src="${FOTO}" alt="Foto de ${esc(datos.nombre)}">` : "";
+  $("nombre").textContent = datos.nombre;
+  $("ubic").textContent = `${datos.rol} · ${datos.ubicacion}`;
+  $("titular").textContent = datos.titular;
+  $("resumen").textContent = datos.resumen;
   const li = datos.contacto.LinkedIn;
-  document.getElementById("acciones").innerHTML = `<a class="btn" href="#contacto">Contactarme</a>` +
-    (li ? `<a class="btn sec" href="${esc(li)}" target="_blank" rel="noopener">LinkedIn</a>` : "") +
-    `<a class="btn sec" href="#especialidades">Especialidades</a>`;
-  const nApps = new Set(datos.especialidades.flatMap(e => e.apps).filter(a => !/salesforce|widget|blueprint/i.test(a))).size;
-  document.getElementById("mosaicos").innerHTML = [
-    ["v", anios() + "+", "años de experiencia en CRM"], ["a", nApps, "aplicaciones de la suite Zoho"],
-    ["r", 2, "plataformas: Zoho y Salesforce"], ["y", datos.certificaciones.length, "certificaciones"]
-  ].map(([c, n, t]) => `<div class="mos ${c}"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("");
+  $("acciones").innerHTML = `<a class="btn" href="#contacto">Contactarme</a>` +
+    (li ? `<a class="btn sec" href="${esc(li)}" target="_blank" rel="noopener">Ver LinkedIn</a>` : "");
+  const nApps = new Set(datos.especialidades.flatMap(e => e.apps).filter(a => !/salesforce|widget|blueprint|javascript|deluge|workflow|python|datos|capacita|consult|relevam|zoho one|formulario|página|integración/i.test(a))).size;
+  $("stats").innerHTML = [
+    [anios() + "+", "años de experiencia en implementación CRM"], [nApps, "aplicaciones de la suite Zoho"],
+    ["2", "plataformas CRM: Zoho y Salesforce"], [datos.certificaciones.length, "certificaciones"]
+  ].map(([n, t]) => `<div class="stat"><div class="num">${esc(n)}</div><p>${esc(t)}</p></div>`).join("");
 
-  for (const tipo of ["experiencia", "proyectos", "formacion"]) {
-    const lista = datos[tipo].map((r, i) => [r, i]).filter(([r]) => coincide(r));
-    document.getElementById("l-" + tipo).innerHTML = lista.length ? lista.map(([r, i]) => tarjeta(r, tipo, i)).join("") : vacio;
-  }
-  document.getElementById("c-proyectos").textContent = "Selección";
-  document.getElementById("i-proyectos").textContent = datos.notaProyectos || "";
-  document.getElementById("i-especialidades").textContent = "Áreas en las que trabajo con clientes dentro de la suite de Zoho y en Salesforce.";
+  $("l-experiencia").innerHTML = datos.experiencia.map((r, i) => `<article class="exp">
+    <div><div class="per">${esc(r.periodo)}</div><h3>${esc(r.titulo)}</h3><div class="empresa">${esc(r.org)}</div>${r.modalidad ? `<div class="mod">${esc(r.modalidad)}</div>` : ""}${borrar("experiencia", i)}</div>
+    <div>${r.desc ? `<p style="margin:0 0 12px">${esc(r.desc)}</p>` : ""}
+      ${(r.puntos || []).length ? `<ul>${r.puntos.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${tags(r.tags)}</div>
+  </article>`).join("");
 
-  const esp = datos.especialidades.filter(coincide);
-  document.getElementById("l-especialidades").innerHTML = esp.length ? esp.map(e => `<article class="card">
-    <span class="ic" style="background:${/^var\(--[a-z]+\)$/.test(e.color) ? e.color : "var(--azul)"}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[e.icono] || ICONOS.crm}</svg></span>
-    <h3>${esc(e.area)}</h3><p>${esc(e.desc)}</p>
-    <div>${e.apps.map(a => `<span class="chip">${esc(a)}</span>`).join("")}</div></article>`).join("") : vacio;
-  document.getElementById("l-tecnologias").innerHTML = Object.entries(datos.tecnologias).map(([g, hs]) =>
-    `<div><h3>${esc(g)}</h3>${hs.map(h => `<span class="chip">${esc(h)}</span>`).join("")}</div>`).join("");
+  $("l-especialidades").innerHTML = datos.especialidades.map(e => `<article class="card${e.destacada ? " dest" : ""}">
+    <span class="ico" style="background:${COLORES[e.color] || COLORES.azul}"><svg viewBox="0 0 24 24" fill="none" stroke="${e.color === "amar" ? "#2b2100" : "#fff"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[e.icono] || ICONOS.crm}</svg></span>
+    <h3>${esc(e.area)}</h3><p>${esc(e.desc)}</p>${tags(e.apps)}</article>`).join("");
+  $("l-tecnologias").innerHTML = Object.entries(datos.tecnologias).map(([g, hs]) =>
+    `<div><h3>${esc(g)}</h3>${tags(hs).replace('class="tags"', 'class="tags" style="margin:0"')}</div>`).join("");
 
-  const certs = datos.certificaciones.map((r, i) => [r, i]).filter(([r]) => coincide(r));
-  document.getElementById("l-certificaciones").innerHTML = certs.length ? certs.map(([r, i]) => `<article class="cert">
+  $("nota").textContent = datos.notaProyectos || "";
+  $("l-proyectos").innerHTML = datos.proyectos.map((r, i) => `<article class="card">
+    <span class="ctx">${esc([r.org, r.periodo].filter(Boolean).join(" · "))}</span>
+    <h3>${esc(r.titulo)}</h3><p>${esc(r.desc)}</p>${tags(r.tags)}${borrar("proyectos", i)}</article>`).join("") || `<p class="vacio">Sin proyectos.</p>`;
+
+  $("l-certificaciones").innerHTML = datos.certificaciones.map((r, i) => `<article class="cert">
     <button class="ver" type="button" data-img="${esc(r.img)}" aria-label="Ver certificado ${esc(r.titulo)}" ${r.img ? "" : "disabled"}>
-      ${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : `<span class="sinimg">Sin imagen</span>`}</button>
-    <div class="cuerpo">
-      ${r.periodo ? `<span class="per">${esc(r.periodo)}</span>` : ""}
-      <h3>${esc(r.titulo)}</h3>
-      ${r.org ? `<div class="org">${esc(r.org)}</div>` : ""}
-      ${r.desc ? `<p>${esc(r.desc)}</p>` : ""}
-      ${tags(r.tags)}${borrar("certificaciones", i)}
-    </div></article>`).join("") : vacio;
-  document.getElementById("c-certificaciones").textContent = `${certs.length} certificado${certs.length === 1 ? "" : "s"}`;
+      ${r.img ? `<img src="${esc(r.img)}" alt="" loading="lazy">` : ""}</button>
+    <div class="cuerpo"><span class="per">${esc(r.periodo)}</span><h3>${esc(r.titulo)}</h3>
+      <div class="ctx">${esc(r.org)}</div>${r.desc ? `<p>${esc(r.desc)}</p>` : ""}${borrar("certificaciones", i)}</div></article>`).join("") || `<p class="vacio">Sin certificaciones.</p>`;
 
-  document.getElementById("l-contacto").innerHTML = Object.entries(datos.contacto).map(([k, v]) => {
-    let val = `<span class="vacio">A completar</span>`;
-    if (v) {
-      if (/^https?:\/\//.test(v)) val = `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>`;
-      else if (v.includes("@")) val = `<a href="mailto:${esc(v)}">${esc(v)}</a>`;
-      else val = `<span>${esc(v)}</span>`;
-    }
-    return `<div class="dato"><small>${esc(k)}</small>${val}</div>`;
+  $("l-formacion").innerHTML = datos.formacion.map((r, i) => `<article class="card">
+    <span class="per">${esc(r.periodo)}</span><h3>${esc(r.titulo)}</h3><p>${esc(r.org)}</p>${r.desc ? `<p>${esc(r.desc)}</p>` : ""}${borrar("formacion", i)}</article>`).join("");
+
+  $("l-contacto").innerHTML = Object.entries(datos.contacto).filter(([, v]) => v).map(([k, v]) => {
+    if (/^https?:\/\//.test(v)) return `<a class="link" href="${esc(v)}" target="_blank" rel="noopener"><small>${esc(k)}</small><b>${esc(v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</b></a>`;
+    if (v.includes("@")) return `<a class="link" href="mailto:${esc(v)}"><small>${esc(k)}</small><b>${esc(v)}</b></a>`;
+    return `<div class="link"><small>${esc(k)}</small><b>${esc(v)}</b></div>`;
   }).join("");
-  document.getElementById("pie").textContent = [datos.nombre, datos.titular, datos.ubicacion].filter(Boolean).join(" · ");
+  $("pie").textContent = `© ${new Date().getFullYear()} ${datos.nombre} · ${datos.titular}`;
 }
 
-function alCambiarHash() {
-  const h = location.hash.slice(1);
-  document.body.classList.toggle("edit", h === "editar");
-  nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.s === (h || "inicio")));
-  render();
-}
+function alCambiarHash() { document.body.classList.toggle("edit", location.hash === "#editar"); render(); }
 window.addEventListener("hashchange", alCambiarHash);
 
 const obs = new IntersectionObserver(es => {
-  for (const e of es) if (e.isIntersecting)
-    nav.querySelectorAll("a").forEach(a => {
-      const on = a.dataset.s === e.target.id; a.classList.toggle("on", on);
-      if (on) nav.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
-    });
-}, { rootMargin: "-40% 0px -55% 0px" });
-secciones.forEach(([id]) => obs.observe(document.getElementById(id)));
-
-document.getElementById("q").addEventListener("input", e => { filtro = e.target.value.trim().toLowerCase(); render(); });
+  for (const e of es) if (e.isIntersecting) nav.querySelectorAll("a").forEach(a => {
+    const on = a.dataset.s === e.target.id; a.classList.toggle("on", on);
+    if (on) nav.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" });
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+["inicio", ...secciones.map(s => s[0]), "contacto"].forEach(id => obs.observe($(id)));
 
 const leerImg = f => new Promise((ok, mal) => {
   const r = new FileReader();
   r.onload = () => { const im = new Image();
-    im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)); const c = document.createElement("canvas");
+    im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement("canvas");
       c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
       ok(c.toDataURL("image/jpeg", .82)); };
     im.onerror = mal; im.src = r.result; };
   r.onerror = mal; r.readAsDataURL(f);
 });
-document.getElementById("form").addEventListener("submit", async e => {
+$("form").addEventListener("submit", async e => {
   e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
+  const v = id => $(id).value.trim();
   if (!v("f-titulo")) return;
-  const reg = { titulo: v("f-titulo"), org: v("f-org"), periodo: v("f-periodo"), desc: v("f-desc"),
-    tags: v("f-tags").split(",").map(t => t.trim()).filter(Boolean) };
-  const f = document.getElementById("f-img").files[0];
+  const reg = { titulo: v("f-titulo"), org: v("f-org"), periodo: v("f-periodo"), desc: v("f-desc"), tags: v("f-tags").split(",").map(t => t.trim()).filter(Boolean) };
+  const f = $("f-img").files[0];
   if (f) { try { reg.img = await leerImg(f); } catch (err) {} }
-  datos[v("f-tipo")].unshift(reg);
-  guardar(); e.target.reset(); render();
+  datos[v("f-tipo")].unshift(reg); guardar(); e.target.reset(); render();
 });
-const visor = document.getElementById("visor");
-const cerrar = () => visor.classList.remove("abierto");
+const visor = $("visor"), cerrar = () => visor.classList.remove("abierto");
 document.addEventListener("click", e => {
   const d = e.target.closest(".borrar");
   if (d) { datos[d.dataset.t].splice(+d.dataset.i, 1); guardar(); render(); return; }
   const b = e.target.closest(".ver"); if (!b || !b.dataset.img) return;
-  document.getElementById("visor-img").src = b.dataset.img; visor.classList.add("abierto");
-  document.getElementById("visor-cerrar").focus();
+  $("visor-img").src = b.dataset.img; visor.classList.add("abierto"); $("visor-cerrar").focus();
 });
-document.getElementById("visor-cerrar").addEventListener("click", cerrar);
+$("visor-cerrar").addEventListener("click", cerrar);
 visor.addEventListener("click", e => { if (e.target === visor) cerrar(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
-document.getElementById("copiar").addEventListener("click", async () => {
-  const txt = "const DATOS = " + JSON.stringify(datos, null, 2) + ";";
-  const out = document.getElementById("salida");
+$("copiar").addEventListener("click", async () => {
+  const txt = "const DATOS = " + JSON.stringify(datos, null, 2) + ";", out = $("salida");
   out.style.display = "block"; out.value = txt; out.select();
-  try { await navigator.clipboard.writeText(txt); document.getElementById("copiar").textContent = "¡Copiado!"; } catch (err) {}
+  try { await navigator.clipboard.writeText(txt); $("copiar").textContent = "¡Copiado!"; } catch (err) {}
 });
-document.getElementById("reset").addEventListener("click", () => {
-  datos = clonar(DATOS); try { localStorage.removeItem(CLAVE); } catch (e) {} render();
-});
+$("reset").addEventListener("click", () => { datos = clonar(DATOS); try { localStorage.removeItem(CLAVE); } catch (e) {} render(); });
 
+mapa();
 alCambiarHash();
 }
 </script>
