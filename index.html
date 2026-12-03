@@ -92,6 +92,9 @@ h2{font-size:clamp(28px,3.4vw,36px);line-height:1.1;margin:0;font-weight:800;let
 .tira .foto:focus-visible{outline:3px solid var(--amar);outline-offset:-3px}
 .tira img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .ctrl{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.ctrl .btn{min-height:40px;padding:0 14px;font-size:20px}
+#l-proyectos{grid-template-columns:repeat(4,minmax(0,1fr))}#l-proyectos.con-abierto{align-items:start}
+@media(max-width:1100px){#l-proyectos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#l-proyectos{grid-template-columns:minmax(0,1fr)}}
 .ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;margin-bottom:6px}
 .ico svg{width:20px;height:20px}
 .card .tags{margin-top:auto;padding-top:10px}
@@ -208,7 +211,7 @@ a.link:hover{border-color:#fff}
   <section class="band alt" id="proyectos"><div class="wrap">
     <div class="titulo"><div><h2>Proyectos destacados</h2></div></div>
     <p class="nota" id="nota"></p>
-    <div class="grid" id="l-proyectos" style="align-items:start"></div>
+    <div class="grid" id="l-proyectos"></div>
   </div></section>
 
   <section class="band" id="certificaciones"><div class="wrap">
@@ -515,7 +518,8 @@ document.addEventListener("click", e => {
   if (d) { datos[d.dataset.t].splice(+d.dataset.i, 1); guardar(); render(); return; }
   const ab = e.target.closest(".abrir");
   if (ab) { const g = $(ab.getAttribute("aria-controls")), on = ab.getAttribute("aria-expanded") !== "true";
-    ab.setAttribute("aria-expanded", on); g.hidden = !on; ab.textContent = (on ? "Ocultar" : "Ver") + ab.textContent.replace(/^(Ver|Ocultar)/, ""); return; }
+    ab.setAttribute("aria-expanded", on); g.hidden = !on;
+    $("l-proyectos").classList.toggle("con-abierto", !!document.querySelector('#l-proyectos .abrir[aria-expanded="true"]')); ab.textContent = (on ? "Ocultar" : "Ver") + ab.textContent.replace(/^(Ver|Ocultar)/, ""); return; }
   const mv = e.target.closest(".mover");
   if (mv) { const t = mv.closest(".gal").querySelector(".tira"); t.scrollBy({ left: t.clientWidth * +mv.dataset.d, behavior: "smooth" }); return; }
   const b = e.target.closest(".ver"); if (!b || !b.dataset.img) return;
